@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generate Icons</title>
+<style>
+  body { font-family: sans-serif; padding: 40px; text-align: center; }
+  button { padding: 12px 30px; font-size: 16px; margin: 8px; }
+  canvas { display: none; }
+</style>
+</head>
+<body>
+  <h2>点击按钮生成 App 图标</h2>
+  <p>生成后图标会自动下载，请将它们放到 icons/ 目录下</p>
+  <button onclick="generateIcon(192)">生成 192x192 图标</button>
+  <button onclick="generateIcon(512)">生成 512x512 图标</button>
+
+  <canvas id="c"></canvas>
+
+  <script>
+    function drawHeart(ctx, size) {
+      const s = size;
+      ctx.clearRect(0, 0, s, s);
+
+      // Background circle
+      const cx = s / 2, cy = s / 2;
+
+      // Draw heart shape
+      ctx.fillStyle = '#FF9AA2';
+      ctx.beginPath();
+      const topCurveHeight = s * 0.3;
+      const w = s * 0.8;
+      const h = s * 0.75;
+      const x = (s - w) / 2;
+      const y = s * 0.08;
+
+      ctx.moveTo(x + w / 2, y + h);
+      // Left curve
+      ctx.bezierCurveTo(x, y + h * 0.6, x, y + topCurveHeight * 0.3, x + w / 2, y + topCurveHeight * 0.15);
+      // Right curve
+      ctx.bezierCurveTo(x + w, y + topCurveHeight * 0.3, x + w, y + h * 0.6, x + w / 2, y + h);
+
+      ctx.fill();
+
+      // Inner shine
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.beginPath();
+      ctx.arc(cx - s * 0.12, cy - s * 0.1, s * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function generateIcon(size) {
+      const canvas = document.getElementById('c');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      drawHeart(ctx, size);
+
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `icon-${size}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+</body>
+</html>

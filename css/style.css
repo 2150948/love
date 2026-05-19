@@ -1,0 +1,699 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #FF9AA2;
+  --pink-light: #FFB7B2;
+  --peach: #FFDAC1;
+  --mint: #B5EAD7;
+  --mint-light: #C7CEEA;
+  --bg: #FFF5F5;
+  --bg-card: #FFFFFF;
+  --text: #5C5C5C;
+  --text-light: #9B9B9B;
+  --text-dark: #3D3D3D;
+  --shadow: 0 2px 16px rgba(255, 154, 162, 0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Header ── */
+header {
+  padding: 16px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pink);
+  letter-spacing: 2px;
+}
+
+.header-hearts {
+  font-size: 14px;
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ── Tab Navigation ── */
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.04);
+  z-index: 100;
+}
+
+nav button {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 16px;
+  color: var(--text-light);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+nav button.active {
+  color: var(--pink);
+}
+
+nav button .tab-icon {
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+
+nav button.active .tab-icon {
+  transform: scale(1.1);
+}
+
+/* ── Main Content ── */
+main {
+  padding: 12px 20px 100px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Home: Love Duration ── */
+.duration-card {
+  background: linear-gradient(135deg, var(--pink), var(--pink-light));
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(255, 154, 162, 0.25);
+  margin-bottom: 20px;
+}
+
+.duration-label {
+  font-size: 14px;
+  opacity: 0.9;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.duration-days {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.duration-days span {
+  font-size: 20px;
+  font-weight: 400;
+  opacity: 0.8;
+  letter-spacing: 2px;
+}
+
+.duration-sub {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.duration-sub em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.start-date {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 10px;
+}
+
+/* ── Home: Birthday Card ── */
+.birthday-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  margin-bottom: 20px;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.birthday-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--pink), var(--peach));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.birthday-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.birthday-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.birthday-countdown {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--pink);
+  margin: 8px 0;
+}
+
+.birthday-date {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.birthday-msg {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--pink);
+  font-style: italic;
+  line-height: 1.6;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+}
+
+.birthday-msg.celebrating {
+  background: linear-gradient(135deg, #FFF0F0, #FFE8EC);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* ── Home: Quick Actions ── */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.quick-action {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s;
+  border: none;
+  font-family: inherit;
+  color: var(--text);
+  font-size: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.quick-action:active {
+  transform: scale(0.96);
+}
+
+.quick-action .qa-icon {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quick-action .qa-label {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* ── Daily Quote ── */
+.quote-card {
+  background: linear-gradient(135deg, var(--mint), var(--mint-light));
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(181, 234, 215, 0.25);
+}
+
+.quote-text {
+  font-size: 15px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.quote-author {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+/* ── Album Page ── */
+.album-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.album-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.album-count {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.add-photo-btn {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(255, 154, 162, 0.3);
+  transition: transform 0.2s;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.add-photo-btn:active {
+  transform: scale(0.95);
+}
+
+#file-input {
+  display: none;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.photo-item {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  background: #eee;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+
+.photo-item:active {
+  transform: scale(0.95);
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-item .photo-date {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.5));
+  color: #fff;
+  font-size: 10px;
+  padding: 12px 6px 4px;
+  text-align: center;
+}
+
+.photo-item .delete-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  border: none;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-item:active .delete-btn,
+.photo-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+
+.empty-state .empty-icon {
+  font-size: 60px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── Lightbox ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.lightbox img {
+  max-width: 95vw;
+  max-height: 85vh;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-date {
+  position: absolute;
+  bottom: 24px;
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+}
+
+/* ── Notes Page ── */
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.notes-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.add-note-btn {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 154, 162, 0.3);
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.note-form {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  display: none;
+}
+
+.note-form.show {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+.note-form textarea {
+  width: 100%;
+  border: 1.5px solid #F0E0E0;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--bg);
+}
+
+.note-form textarea:focus {
+  border-color: var(--pink);
+}
+
+.note-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+
+.note-form-actions button {
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-cancel {
+  background: #F0E0E0;
+  color: var(--text);
+}
+
+.btn-save {
+  background: var(--pink);
+  color: #fff;
+}
+
+.note-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.note-card .note-content {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.note-card .note-time {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-card .note-delete {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Milestones Page ── */
+.milestones-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--pink), var(--mint));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--pink-light);
+}
+
+.timeline-item:nth-child(even)::before {
+  background: var(--mint);
+  box-shadow: 0 0 0 2px var(--mint-light);
+}
+
+.timeline-date {
+  font-size: 12px;
+  color: var(--pink);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.timeline-item:nth-child(even) .timeline-date {
+  color: #5DAA9B;
+}
+
+.timeline-desc {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Birthday Confetti ── */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 300;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── Responsive ── */
+@media (min-width: 480px) {
+  main {
+    padding: 20px 24px 110px;
+  }
+  .photo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
