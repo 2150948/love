@@ -2,7 +2,7 @@
   "name": "撒撒与蛋蛋",
   "short_name": "撒撒与蛋蛋",
   "description": "撒撒与蛋蛋的甜蜜时光",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFF5F5",
